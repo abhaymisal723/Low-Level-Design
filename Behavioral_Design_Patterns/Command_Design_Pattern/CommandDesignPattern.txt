@@ -1,0 +1,83 @@
+public interface Command {
+    void execute();
+}
+
+public class TurnOnCommand implements Command {
+    private Tv tv;
+    public TurnOnCommand(Tv tv) {
+        this.tv = tv
+    }
+    @Override
+    public void execute() {
+        tv.turnOn();
+    }
+}
+
+public class TurnOffCommand implements Command {
+    private Tv tv;
+    public TurnOffCommand(Tv tv) {
+        this.tv = tv;
+    }
+    @Override
+    public void execute() {
+        tv.turnOff();
+    }
+}
+
+public class ChangeChannelCommand implements Command {
+    private Tv tv;
+    int channel;
+    public ChangeChannelCommand(Tv tv, int channel) {
+        this.tv = tv;
+        this.channel = channel;
+    }
+    @Override
+    public void execute() {
+        tv.changeChannel(channel);
+    }
+}
+
+public class RemoteControl {
+    private Command command;
+    public void setCommand(Command command) {
+        this.command = command;
+    }
+    public void pressButton() {
+        command.execute();
+    }
+}
+
+public class Tv {
+    public void turnOn() {
+        System.out.println("TV is on");
+    }
+    public void turnOff() {
+        System.out.println("TV is off");
+    }
+    public void changeChannel(int channel) {
+        System.out.println("TV channel is changed to " + channel);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Tv tv = new Tv();
+        Command turnOnCommand = new TurnOnCommand(tv);
+        Command turnOffCommand = new TurnOffCommand(tv);
+        Command changeChannelCommand = new ChangeChannelCommand(tv, 1);
+        RemoteControl remoteControl = new RemoteControl();
+        remoteControl.setCommand(turnOnCommand);
+        remoteControl.pressButton();
+        remoteControl.setCommand(turnOffCommand);
+        remoteControl.pressButton();
+        remoteControl.setCommand(changeChannelCommand);
+        remoteControl.pressButton();
+    }
+}
+    
+
+// OUTPUT 
+
+TV is on
+TV is off
+TV channel is changed to 1

@@ -1,0 +1,86 @@
+public interface Subscriber {
+    void update(String video);
+}
+
+public class YouTubeSubscriber implements Subscriber {
+    private String name;
+    public YouTubeSubscriber(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public void update(String video) {
+        System.out.println(name + " is watching video: " + video);
+    }
+}
+
+public class EmailSubscriber implements Subscriber {
+    private String email;
+    public EmailSubscriber(String email) {
+        this.email = email;
+    }
+    @Override
+    public void update(String video) {
+        System.out.println(email + " is watching video: " + video);
+    }
+}
+
+public interface YouTubeChannel {
+    void addSubscriber(Subscriber subscriber);
+    void removeSubscriber(Subscriber subscriber);
+    void notifySubscribers(String video);
+}
+
+public class YouTubeChannelImpl implements YouTubeChannel {
+    private List<Subscriber> subscribers;
+    public YouTubeChannelImpl() {
+        this.subscribers = new ArrayList<>();
+    }
+    @Override
+    public void addSubscriber(Subscriber subscriber) {
+        subscribers.add(subscriber);
+    }
+    @Override
+    public void removeSubscriber(Subscriber subscriber) {
+        subscribers.remove(subscriber);
+    }
+    @Override
+    public void notifySubscribers(String video) {
+        for (Subscriber subscriber : subscribers) {
+            subscriber.update(video);
+        }
+    }
+    public void uploadNewVideo(String video) {
+        notifySubscribers(video);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        YouTubeChannelImpl channel = new YouTubeChannelImpl();
+        YouTubeSubscriber alice = new YouTubeSubscriber("alice");
+        YouTubeSubscriber bob = new YouTubeSubscriber("bob");
+        EmailSubscriber aliceEmail = new EmailSubscriber("aliceEmail");
+        EmailSubscriber bobEmail = new EmailSubscriber("bobEmail");
+
+        channel.addSubscriber(alice);
+        channel.addSubscriber(bob);
+        channel.addSubscriber(aliceEmail);
+        channel.addSubscriber(bobEmail);
+        channel.uploadNewVideo("DSA Course");
+
+        channel.removeSubscriber(alice);
+        channel.uploadNewVideo("LLD Course");
+    }
+}
+
+
+// OUTPUT 
+
+alice is watching video: DSA Course
+bob is watching video: DSA Course
+aliceEmail is watching video: DSA Course
+bobEmail is watching video: DSA Course
+bob is watching video: LLD Course
+aliceEmail is watching video: LLD Course
+bobEmail is watching video: LLD Course

@@ -1,0 +1,60 @@
+public abstract class Approver {
+    protected Approver nextApprover;
+    public void nextApprover(Approver approver) {
+        this.nextApprover = approver;
+    }
+    public abstract void processLeaveRequest(int days);
+}
+
+public class Supervisor extends Approver {
+    @Override
+    public void processLeaveRequest(int days) {
+        if (days <= 5) {
+            System.out.println("Leave request is approved by Supervisor");
+        } else if (nextApprover != null) {
+            nextApprover.processLeaveRequest(days);
+        }
+    }
+}
+
+public class Manager extends Approver {
+    @Override
+    public void processLeaveRequest(int days) {
+        if (days <= 10) {
+            System.out.println("Leave request is approved by Manager");
+        } else if (nextApprover != null) {
+            nextApprover.processLeaveRequest(days);
+        }
+    }
+}
+
+public class Director extends Approver {
+    @Override
+    public void processLeaveRequest(int days) {
+        if (days <= 20) {
+            System.out.println("Leave request is approved by Director");
+        } else if (nextApprover != null) {
+            nextApprover.processLeaveRequest(days);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Approver supervisor = new Supervisor();
+        Approver manager = new Manager();
+        Approver director = new Director();
+        // create a chain here
+        supervisor.nextApprover(manager);
+        manager.nextApprover(director);
+        // process a leave request here
+        int leaveDays = 8;
+        System.out.println(("Leave request is submitted for " + leaveDays + " days"));
+        supervisor.processLeaveRequest(leaveDays);
+    }
+}
+
+// OUTPUT
+
+Leave request is submitted for 8 days
+Leave request is approved by Manager

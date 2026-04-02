@@ -1,0 +1,80 @@
+public class Character implements Cloneable { // Cloneable is a marker interface from java.lang
+    private String name;
+    private int health;
+    private int attackPower;
+    private int level;
+
+    public Character(String name, int health, int attackPower, int level) {
+        this.name = name;
+        this.health = health;
+        this.attackPower = attackPower;
+        this.level = level;
+    }
+
+    @Override
+    public Character clone() throws CloneNotSupportedException {
+        return (Character) super.clone();
+    }
+
+    public void showCharacterInfo() {
+        System.out.println("Character [Name=" + name + ", Health=" + health
+                + ", AttackPower=" + attackPower + ", Level=" + level + "]");
+    }
+    
+    public String getName() {
+        return name;
+    }
+    public int getHealth() {
+        return health;
+    }
+    public int getAttackPower() {
+        return attackPower;
+    }
+    public int getLevel() {
+        return level;
+    }
+}
+
+public class CharacterFactory {
+    private Character prototypeCharacter;
+    public CharacterFactory() {
+        prototypeCharacter = new Character("Default", 100, 10, 1);
+    }
+    public Character createCharacterWithNewName(String name) throws CloneNotSupportedException {
+        Character clonedCharacter = prototypeCharacter.clone();
+        return new Character(name, clonedCharacter.getHealth(), clonedCharacter.getAttackPower(), clonedCharacter.getLevel());
+    }
+    public Character createCharacterWithNewHealth(int health) throws CloneNotSupportedException {
+        Character clonedCharacter = prototypeCharacter.clone();
+        return new Character(clonedCharacter.getName(), health, clonedCharacter.getAttackPower(), clonedCharacter.getLevel());
+    }
+    public Character createCharacterWithNewAttackPower(int attackPower) throws CloneNotSupportedException {
+        Character clonedCharacter = prototypeCharacter.clone();
+        return new Character(clonedCharacter.getName(), clonedCharacter.getHealth(), attackPower, clonedCharacter.getLevel());
+    }
+    public Character createCharacterWithNewLevel(int level) throws CloneNotSupportedException {
+        Character clonedCharacter = prototypeCharacter.clone();
+        return new Character(clonedCharacter.getName(), clonedCharacter.getHealth(), clonedCharacter.getAttackPower(), level);
+    }   
+}
+
+public class Main {
+    public static void main(String[] args) throws CloneNotSupportedException {
+        CharacterFactory characterFactory = new CharacterFactory();
+        Character character1 = characterFactory.createCharacterWithNewName("John");
+        character1.showCharacterInfo();
+        Character character2 = characterFactory.createCharacterWithNewHealth(150);
+        character2.showCharacterInfo();
+        Character character3 = characterFactory.createCharacterWithNewAttackPower(20);
+        character3.showCharacterInfo();
+        Character character4 = characterFactory.createCharacterWithNewLevel(3);
+        character4.showCharacterInfo();
+    }
+}
+
+
+// Output 
+Character [Name=John, Health=100, AttackPower=10, Level=1]
+Character [Name=Default, Health=150, AttackPower=10, Level=1]
+Character [Name=Default, Health=100, AttackPower=20, Level=1]
+Character [Name=Default, Health=100, AttackPower=10, Level=3]

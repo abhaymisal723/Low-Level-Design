@@ -1,0 +1,16 @@
+public class MusicPlayer {
+    public void initializeAudioDrivers() {
+        System.out.println("Audio drivers initialized");
+    }
+    public void decodeAudio() {
+        System.out.println("Audio decoded");
+    }
+    public void startPlayback() {
+        System.out.println("Playback started");
+    }
+    public void stopPlayback() {
+        System.out.println("Playback stopped");
+    }
+}
+
+        

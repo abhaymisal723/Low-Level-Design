@@ -1,0 +1,93 @@
+public class MusicPlayer {
+    public void initializeAudioDrivers() {
+        System.out.println("Audio drivers initialized");
+    }
+    public void decodeAudio() {
+        System.out.println("Audio decoded");
+    }
+    public void startPlayback() {
+        System.out.println("Playback started");
+    }
+    public void stopPlayback() {
+        System.out.println("Playback stopped");
+    }
+}
+
+public class VideoPlayer {
+    public void initializeVideoDrivers() {
+        System.out.println("Video drivers initialized");
+    }
+    public void decodeVideo() {
+        System.out.println("Video decoded");
+    }
+    public void displayVideo() {
+        System.out.println("Video displayed");
+    }
+}   
+
+public class ImageViewer {
+    public void initializeImageDrivers() {
+        System.out.println("Image drivers initialized");
+    }
+    public void decodeImage() {
+        System.out.println("Image decoded");
+    }
+    public void displayImage() {
+        System.out.println("Image displayed");
+    }
+}
+
+public class MediaFacade {
+    private MusicPlayer musicPlayer;
+    private ImageViewer imageViewer;
+    private VideoPlayer videoPlayer;
+    public MediaFacade() {
+        musicPlayer = new MusicPlayer();
+        imageViewer = new ImageViewer();
+        videoPlayer = new VideoPlayer();
+    }
+    public void performAction(String action) {
+        switch (action) {
+            case "playMusic":
+                musicPlayer.initializeAudioDrivers();
+                musicPlayer.decodeAudio();
+                musicPlayer.startPlayback();
+                break;
+            case "playVideo":
+                videoPlayer.initializeVideoDrivers();
+                videoPlayer.decodeVideo();
+                videoPlayer.displayVideo();
+                break;
+            case "showImage":
+                imageViewer.initializeImageDrivers();
+                imageViewer.decodeImage();
+                imageViewer.displayImage();
+                break;
+            default:
+                System.out.println("Invalid action");
+                break;
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        MediaFacade mediaFacade = new MediaFacade();
+        mediaFacade.performAction("playMusic");
+        mediaFacade.performAction("playVideo");
+        mediaFacade.performAction("showImage");
+    }
+}
+
+
+// OUTPUT
+
+Audio drivers initialized
+Audio decoded
+Playback started
+Video drivers initialized
+Video decoded
+Video displayed
+Image drivers initialized
+Image decoded
+Image displayed

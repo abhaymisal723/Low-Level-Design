@@ -1,0 +1,61 @@
+abstract class Beverage {
+    final void PrepareRecipe() {
+        boilWater();
+        brew();
+        pourInCup();
+        addCondiments();
+    }
+    void boilWater() {
+        System.out.println("Boiling water");
+    }
+    void pourInCup() {
+        System.out.println("Pouring into cup");
+    }
+    abstract void brew();
+    abstract void addCondiments();
+}
+
+class CoffeeBeverage extends Beverage{
+    @Override
+    public void brew() {
+        System.out.println("Brewing the coffee");
+    }
+
+    @Override
+    public void addCondiments() {
+        System.out.println("Adding sugar and milk in coffee");
+    }
+}
+
+class TeaBeverage extends Beverage {
+    @Override
+    public void brew() {
+        System.out.println("Brewing the tea");
+    }
+
+    @Override
+    public void addCondiments() {
+        System.out.println("Adding lemon in the tea");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Beverage coffee = new CoffeeBeverage();
+        Beverage tea = new TeaBeverage();
+        coffee.PrepareRecipe();
+        tea.PrepareRecipe();
+    }
+}
+
+
+// OUTPUT
+
+Boiling water
+Brewing the coffee
+Pouring into cup
+Adding sugar and milk in coffee
+Boiling water
+Brewing the tea
+Pouring into cup
+Adding lemon in the tea

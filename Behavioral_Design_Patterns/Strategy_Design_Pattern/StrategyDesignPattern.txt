@@ -1,0 +1,61 @@
+public interface PaymentStrategy {
+    void processPayment();
+}
+
+
+public class CreditCardPayment implements PaymentStrategy {
+    public void processPayment() {
+        System.out.println("Processing credit card payment");
+    }
+}
+
+
+public class PayPalPayment implements PaymentStrategy {
+    public void processPayment() {
+        System.out.println("Processing PayPal payment");
+    }
+}
+
+
+public class BankTransferPayment implements PaymentStrategy {
+    public void processPayment() {
+        System.out.println("Processing bank transfer payment");
+    }
+}
+
+
+public class PaymentProcessor {
+    private PaymentStrategy paymentStrategy;
+
+    public PaymentProcessor(PaymentStrategy paymentStrategy) {
+        this.paymentStrategy = paymentStrategy;
+    }
+
+    public void setPaymentStrategy(PaymentStrategy paymentStrategy) {
+        this.paymentStrategy = paymentStrategy;
+    }
+
+    public void processPayment() {
+        paymentStrategy.processPayment();
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        PaymentProcessor paymentProcessor = new PaymentProcessor(new CreditCardPayment());
+        paymentProcessor.processPayment(); // credit card
+
+        paymentProcessor.setPaymentStrategy(new PayPalPayment());
+        paymentProcessor.processPayment(); // PayPal
+
+        paymentProcessor.setPaymentStrategy(new BankTransferPayment());
+        paymentProcessor.processPayment(); // bank transfer
+    }
+}
+
+
+// OUTPUT 
+Processing credit card payment
+Processing PayPal payment
+Processing bank transfer payment

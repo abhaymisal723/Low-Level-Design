@@ -1,0 +1,70 @@
+public class ParticleType {
+    private final String color;
+    private final double mass;
+    private final double charge;
+    public ParticleType(String color, double mass, double charge) {
+        this.color = color;
+        this.mass = mass;
+        this.charge = charge;
+    }
+    public void render() {
+        System.out.println("ParticleType: " + color + ", Mass: " + mass + ", Charge: " + charge);
+    }   
+}
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class ParticleTypeFactory {
+    private Map<String, ParticleType> particleTypes = new HashMap<>();
+    public ParticleType getParticleType(String color, double mass, double charge) {
+        String key = color + "," + mass + "," + charge;
+        if (particleTypes.containsKey(key)) {
+            return particleTypes.get(key);
+        } else {
+            ParticleType particleType = new ParticleType(color, mass, charge);
+            particleTypes.put(key, particleType);
+            return particleType;
+        }
+    }
+}
+
+public class Particle {
+    private final ParticleType particleType;
+    private final double x;
+    private final double y;
+    private final double z;
+    public Particle(ParticleType particleType, double x, double y, double z) {
+        this.particleType = particleType;
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
+    public void render() {
+        particleType.render();
+        System.out.println("Position: (" + x + ", " + y + ", " + z + ")");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ParticleTypeFactory particleTypeFactory = new ParticleTypeFactory();
+        ParticleType electron = particleTypeFactory.getParticleType("blue", 9.11e-31, -1.60e-19);
+        ParticleType proton = particleTypeFactory.getParticleType("red", 1.67e-27, 1.60e-19);
+        Particle electron1 = new Particle(electron, 1.0, 2.0, 3.0);
+        Particle electron2 = new Particle(electron, 4.0, 5.0, 6.0);
+        Particle proton1 = new Particle(proton, 7.0, 8.0, 9.0);
+        electron1.render();
+        electron2.render();
+        proton1.render();
+    }
+}
+
+// OUTPUT
+
+ParticleType: blue, Mass: 9.11E-31, Charge: -1.6E-19
+Position: (1.0, 2.0, 3.0)
+ParticleType: blue, Mass: 9.11E-31, Charge: -1.6E-19
+Position: (4.0, 5.0, 6.0)
+ParticleType: red, Mass: 1.67E-27, Charge: 1.6E-19
+Position: (7.0, 8.0, 9.0)

@@ -1,0 +1,73 @@
+public interface Renderer {
+    void renderCircle(double radius);
+    void renderRectangle(double width, double height);
+}
+
+public class VectorRenderer implements Renderer {
+    @Override
+    public void renderCircle(double radius) {
+        System.out.println("VectorRendering circle with radius " + radius);
+    }
+    @Override
+    public void renderRectangle(double width, double height) {
+        System.out.println("VectorRendering rectangle with width " + width + " and height " + height);
+    }
+}
+
+public class RasterRenderer implements Renderer {
+    @Override
+    public void renderCircle(double radius) {
+        System.out.println("RasterRendering circle with radius " + radius);
+    }
+    @Override
+    public void renderRectangle(double width, double height) {
+        System.out.println("RasterRendering rectangle with width " + width + " and height " + height);
+    }
+}
+
+public abstract class Shape {
+    protected Renderer renderer;
+    public Shape(Renderer renderer) {
+        this.renderer = renderer;
+    }
+    public abstract void draw();
+}
+
+public class Circle extends Shape {
+    private double radius;
+    public Circle(double radius, Renderer renderer) {
+        super(renderer);
+        this.radius = radius;
+    }
+    @Override
+    public void draw() {
+        renderer.renderCircle(radius);
+    }
+} 
+
+public class Rectangle extends Shape {
+    private double width, height;
+    public Rectangle(double width, double height, Renderer renderer) {
+        super(renderer);
+        this.width = width;
+        this.height = height;
+    }
+    @Override
+    public void draw() {
+        renderer.renderRectangle(width, height);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Shape circle = new Circle(5, new VectorRenderer());
+        circle.draw();
+        Shape rectangle = new Rectangle(10, 20, new RasterRenderer());
+        rectangle.draw();
+    }
+}
+
+// OUTPUT
+
+VectorRendering circle with radius 5.0
+RasterRendering rectangle with width 10.0 and height 20.0

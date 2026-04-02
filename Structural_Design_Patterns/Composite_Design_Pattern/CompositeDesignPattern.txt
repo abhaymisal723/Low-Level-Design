@@ -1,0 +1,118 @@
+public interface SmartComponent {
+    void turnOn();
+    void turnOff();
+}
+
+public class AirConditioner implements SmartComponent {
+    @Override
+    public void turnOn() {
+        System.out.println("Air conditioner turned on");
+    }
+    @Override
+    public void turnOff() {
+        System.out.println("Air conditioner turned off");
+    }
+}
+
+public class SmartLight implements SmartComponent {
+    @Override
+    public void turnOn() {
+        System.out.println("Smart light turned on");
+    }
+    @Override
+    public void turnOff() {
+        System.out.println("Smart light turned off");
+    }
+}
+
+public class CoffeeMachine implements SmartComponent {
+    @Override
+    public void turnOn() {
+        System.out.println("Coffee machine turned on");
+    }
+    @Override
+    public void turnOff() {
+        System.out.println("Coffee machine turned off");
+    }
+}
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class CompositeSmartComponent implements SmartComponent {
+    private List<SmartComponent> components;
+    public CompositeSmartComponent() {
+        components = new ArrayList<SmartComponent>();
+    }
+    public void addComponent(SmartComponent component) {
+        components.add(component);
+    }
+    public void removeComponent(SmartComponent component) {
+        components.remove(component);
+    }
+    @Override
+    public void turnOn() {
+        for (SmartComponent component : components) {
+            component.turnOn();
+        }
+    }
+    @Override
+    public void turnOff() {
+        for (SmartComponent component : components) {
+            component.turnOff();
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        CompositeSmartComponent room1 = new CompositeSmartComponent();
+        room1.addComponent(new AirConditioner());
+        room1.addComponent(new SmartLight());
+        room1.addComponent(new CoffeeMachine());
+        System.out.println("Room 1");
+        room1.turnOn();
+        room1.turnOff();
+
+        CompositeSmartComponent room2 = new CompositeSmartComponent();
+        room2.addComponent(new AirConditioner());
+        room2.addComponent(new SmartLight());
+        System.out.println("Room 2");
+        room2.turnOn();
+        room2.turnOff();
+
+        CompositeSmartComponent house = new CompositeSmartComponent();
+        house.addComponent(room1);
+        house.addComponent(room2);
+        System.out.println("House");
+        house.turnOn();
+        house.turnOff();
+    }
+}
+
+
+// OUTPUT
+
+Room 1
+Air conditioner turned on
+Smart light turned on
+Coffee machine turned on
+Air conditioner turned off
+Smart light turned off
+Coffee machine turned off
+Room 2
+Air conditioner turned on
+Smart light turned on
+Air conditioner turned off
+Smart light turned off
+House
+Air conditioner turned on
+Smart light turned on
+Coffee machine turned on
+Air conditioner turned on
+Smart light turned on
+Air conditioner turned off
+Smart light turned off
+Coffee machine turned off
+Air conditioner turned off
+Smart light turned off

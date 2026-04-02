@@ -1,0 +1,70 @@
+public interface Vehicle {
+    void start();
+    void stop();
+}
+
+public class Honda implements Vehicle {
+    public void start() {
+        System.out.println("Honda Car is starting");
+    }
+    public void stop() {
+        System.out.println("Honda Car is stopping");
+    }
+}
+
+public class Toyota implements Vehicle {
+    public void start() {
+        System.out.println("Toyota Car is starting");
+    }
+    public void stop() {
+        System.out.println("Toyota Car is stopping");
+    }
+}
+
+public class Suzuki implements Vehicle {
+    public void start() {
+        System.out.println("Suzuki Car is starting");
+    }
+    public void stop() {
+        System.out.println("Suzuki Car is stopping");
+    }
+}
+
+public interface VehicleFactory {
+    Vehicle createVehicle();
+}
+
+public class HondaFactory implements VehicleFactory {
+    public Vehicle createVehicle() {
+        return new Honda();
+    }
+}
+
+public class ToyotaFactory implements VehicleFactory {
+    public Vehicle createVehicle() {
+        return new Toyota();
+    }
+}
+
+public class SuzukiFactory implements VehicleFactory {
+    public Vehicle createVehicle() {
+        return new Suzuki();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        VehicleFactory hondaFactory = new HondaFactory();
+        Vehicle honda = hondaFactory.createVehicle();
+        honda.start();
+        honda.stop();
+        VehicleFactory toyotaFactory = new ToyotaFactory();
+        Vehicle toyota = toyotaFactory.createVehicle();
+        toyota.start();
+        toyota.stop();
+        VehicleFactory suzukiFactory = new SuzukiFactory();
+        Vehicle suzuki = suzukiFactory.createVehicle();
+        suzuki.start();
+        suzuki.stop();
+    }
+}

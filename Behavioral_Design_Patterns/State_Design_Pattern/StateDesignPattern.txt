@@ -1,0 +1,71 @@
+public interface TrafficLightState {
+    void next(TrafficLightContext context);
+    String getColor();
+}
+
+public class RedState implements TrafficLightState {
+    @Override
+    public void next(TrafficLightContext context) {
+        System.out.println("Switching from Red State to Green State");
+        context.setState(new GreenState());
+    }
+    @Override
+    public String getColor() {
+        return "RED";
+    }
+}
+
+public class GreenState implements TrafficLightState {
+    @Override
+    public void next(TrafficLightContext context) {
+        System.out.println("Switching from Green State to Yellow State");
+        context.setState(new YellowState());
+    }
+    @Override
+    public String getColor() {
+        return "GREEN";
+    }
+}
+
+public class YellowState implements TrafficLightState {
+    @Override
+    public void next(TrafficLightContext context) {
+        System.out.println("Switching from Yellow State to Red State");
+        context.setState(new RedState());
+    }
+    @Override
+    public String getColor() {
+        return "YELLOW";
+    }
+}
+
+public class TrafficLightContext {
+    private TrafficLightState currentState;
+    TrafficLightContext() {
+        this.currentState = new RedState();
+    }
+    public void setState(TrafficLightState state) {
+        this.currentState = state;
+    }
+    public void next() {
+        currentState.next(this);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        TrafficLightContext context = new TrafficLightContext();
+        context.next();
+        context.next();
+        context.next();
+        context.next();
+    }
+}
+
+
+// OUTPUT
+
+Switching from Red State to Green State
+Switching from Green State to Yellow State
+Switching from Yellow State to Red State
+Switching from Red State to Green State

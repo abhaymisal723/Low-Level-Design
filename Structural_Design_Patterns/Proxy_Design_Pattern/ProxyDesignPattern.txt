@@ -1,0 +1,46 @@
+public interface VideoServiceInterface {
+    public void playVideo(String userType, String videoName);
+}
+
+public class RealVideoService implements VideoServiceInterface {
+    @Override
+    public void playVideo(String userType, String videoName) {
+        System.out.println("Playing video: " + videoName + " for user: " + userType);
+    }
+}
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class ProxyVideoService implements VideoServiceInterface {
+    private RealVideoService realVideoService;
+    private Map<String, String> cachedVideos = new HashMap<>();
+    private Map<String, Integer> requestCounts = new HashMap<>();
+    public ProxyVideoService(RealVideoService realVideoService) {
+        this.realVideoService = realVideoService;
+    }
+    @Override
+    public void playVideo(String userType, String videoName) {
+        if (cachedVideos.containsKey(videoName)) {
+            System.out.println("Playing cached video: " + videoName + " for user: " + userType);
+        } else {
+            realVideoService.playVideo(userType, videoName);
+            cachedVideos.put(videoName, videoName);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        VideoServiceInterface videoService = new ProxyVideoService(new RealVideoService());
+        videoService.playVideo("premium1", "video1");
+        videoService.playVideo("premium2", "video1");
+        videoService.playVideo("free1", "video2");
+    }
+}
+
+// OUTPUT
+
+Playing video: video1 for user: premium1
+Playing cached video: video1 for user: premium2
+Playing video: video2 for user: free1

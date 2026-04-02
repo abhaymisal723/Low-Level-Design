@@ -1,0 +1,66 @@
+public class Memento {
+    private String text;
+    Memento(String text) {
+        this.text = text;
+    }
+    public String getText() {
+        return text;
+    }
+}
+
+public class TextEditor {
+    private String text;
+    public void setText(String text) {
+        this.text = text;
+    }
+    public String getText() {
+        return text;
+    }
+    public Memento save() {
+        return new Memento(text);
+    }
+    public void restore(Memento memento) {
+        this.text = memento.getText();
+    }
+}
+
+import java.util.*;
+
+public class EditorHistory {
+    private Stack<Memento>history = new Stack<>();
+    public void push(Memento memento) {
+        history.push(memento);
+    }
+    public Memento pop() {
+        if (!history.isEmpty()) {
+            return history.pop();
+        }
+        return null;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        TextEditor editor = new TextEditor();
+        EditorHistory history = new EditorHistory();
+        // Initial text
+        editor.setText("Hello");
+        System.out.println("Current text: " + editor.getText());
+        history.push(editor.save());
+        // User types something new
+        editor.setText("Hello, World!");
+        System.out.println("Current text: " + editor.getText());
+        history.push(editor.save());
+        // Another change
+        editor.setText("Hello, World! Welcome to Memento Pattern.");
+        System.out.println("Current text: " + editor.getText());
+        // Undo the last change
+        Memento previousState = history.pop();
+        editor.restore(previousState);
+        System.out.println("After undo, text: " + editor.getText());
+        // Undo to the initial state
+        previousState = history.pop();
+        editor.restore(previousState);
+        System.out.println("After second undo, text: " + editor.getText());
+    }
+}

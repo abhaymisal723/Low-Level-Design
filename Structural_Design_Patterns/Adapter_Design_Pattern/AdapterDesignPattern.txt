@@ -1,0 +1,137 @@
+public interface SmartDevice {
+    void turnOn();
+    void turnOff();
+}
+
+public class AirConditioner {
+    public void connectViaBluetooth() {
+        System.out.println("Air conditioner connected via Bluetooth");
+    }
+    public void startCooling() {
+        System.out.println("Air conditioner started cooling");
+    }
+    public void stopCooling() {
+        System.out.println("Air conditioner stopped cooling");
+    }
+    public void disconnectViaBluetooth() {
+        System.out.println("Air conditioner disconnected via Bluetooth");
+    }
+}
+
+public class SmartLight {
+    public void connectViaWifi() {
+        System.out.println("Smart light connected via Wifi");
+    }
+    public void switchOn() {
+        System.out.println("Smart light turned on");
+    }
+    public void switchOff() {
+        System.out.println("Smart light turned off");
+    }
+    public void disconnectViaWifi() {
+        System.out.println("Smart light disconnected via Wifi");
+    }
+}
+
+public class CoffeeMachine {
+    public void connectViaZigbee() {
+        System.out.println("Coffee machine connected via Zigbee");
+    }
+    public void startBrewing() {
+        System.out.println("Coffee machine started brewing");
+    }
+    public void stopBrewing() {
+        System.out.println("Coffee machine stopped brewing");
+    }
+    public void disconnectViaZigbee() {
+        System.out.println("Coffee machine disconnected via Zigbee");
+    }
+}
+
+public class AirConditionerAdapter implements SmartDevice {
+    private AirConditioner airConditioner;
+    public AirConditionerAdapter(AirConditioner airConditioner) {
+        this.airConditioner = airConditioner;
+    }
+    @Override
+    public void turnOn() {
+        airConditioner.connectViaBluetooth();
+        airConditioner.startCooling();
+    }
+    @Override
+    public void turnOff() {
+        airConditioner.stopCooling();
+        airConditioner.disconnectViaBluetooth();
+    }
+}   
+
+public class SmartLightAdapter implements SmartDevice {
+    private SmartLight smartLight;
+    public SmartLightAdapter(SmartLight smartLight) {
+        this.smartLight = smartLight;
+    }
+    @Override
+    public void turnOn() {
+        smartLight.connectViaWifi();
+        smartLight.switchOn();
+    }
+    @Override
+    public void turnOff() {
+        smartLight.switchOff();
+        smartLight.disconnectViaWifi();
+    }
+}
+
+public class CoffeeMachineAdapter implements SmartDevice {
+    private CoffeeMachine coffeeMachine;
+    public CoffeeMachineAdapter(CoffeeMachine coffeeMachine) {
+        this.coffeeMachine = coffeeMachine;
+    }
+    @Override
+    public void turnOn() {
+        coffeeMachine.connectViaZigbee();
+        coffeeMachine.startBrewing();
+    }
+    @Override
+    public void turnOff() {
+        coffeeMachine.stopBrewing();
+        coffeeMachine.disconnectViaZigbee();
+    }
+}
+
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        AirConditioner airConditioner = new AirConditioner();
+        SmartLight smartLight = new SmartLight();
+        CoffeeMachine coffeeMachine = new CoffeeMachine();
+        AirConditionerAdapter airConditionerAdapter = new AirConditionerAdapter(airConditioner);
+        SmartLightAdapter smartLightAdapter = new SmartLightAdapter(smartLight);
+        CoffeeMachineAdapter coffeeMachineAdapter = new CoffeeMachineAdapter(coffeeMachine);
+        ArrayList<SmartDevice> devices = new ArrayList<SmartDevice>();
+        devices.add(airConditionerAdapter);
+        devices.add(smartLightAdapter);
+        devices.add(coffeeMachineAdapter);
+        for (SmartDevice device : devices) {
+            device.turnOn();
+            device.turnOff();
+        }
+    }
+}
+
+    
+// OUTPUT
+
+Air conditioner connected via Bluetooth
+Air conditioner started cooling
+Air conditioner stopped cooling
+Air conditioner disconnected via Bluetooth
+Smart light connected via Wifi
+Smart light turned on
+Smart light turned off
+Smart light disconnected via Wifi
+Coffee machine connected via Zigbee
+Coffee machine started brewing
+Coffee machine stopped brewing
+Coffee machine disconnected via Zigbee

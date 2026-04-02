@@ -1,0 +1,63 @@
+public interface AuctionMediator {
+    void registerBidder(Bidder bidder);
+    void placeBid(Bidder bidder, int amount);
+}
+
+import java.util.*;
+
+public class AuctionMediatorImpl implements AuctionMediator {
+    List<Bidder> bidders = new ArrayList<>();
+    @Override
+    public void registerBidder(Bidder bidder) {
+        bidders.add(bidder);
+    }
+    @Override
+    public void placeBid(Bidder bidder, int amount) {
+        System.out.println(bidder.getName() + " has placed a bid of " + amount);
+        for(Bidder b : bidders) {
+            if (b != bidder) b.receiveBid(bidder, amount);
+        }
+    }
+}
+
+public class Bidder {
+    private String name;
+    private AuctionMediator mediator;
+    Bidder(String name, AuctionMediator mediator) {
+        this.name = name;
+        this.mediator = mediator;
+    }
+    public String getName() {
+        return name;
+    }
+    public void placeBid(int amount) {
+        mediator.placeBid(this, amount);
+    }
+    public void receiveBid(Bidder bidder, int amount) {
+        System.out.println(name + " is notified " + bidder.getName() + " has placed bid of " + amount);
+    }
+}
+
+public class Main{
+    public static void main(String[] args) {
+        AuctionMediator mediator = new AuctionMediatorImpl();
+        Bidder alice = new Bidder("Alice", mediator);
+        Bidder bob = new Bidder("Bob", mediator);
+        Bidder john = new Bidder("John", mediator);
+        mediator.registerBidder(alice);
+        mediator.registerBidder(bob);
+        mediator.registerBidder(john);
+        bob.placeBid(50);
+        alice.placeBid(100);
+    }
+}
+
+
+// OUTPUT
+
+Bob has placed a bid of 50
+Alice is notified Bob has placed bid of 50
+John is notified Bob has placed bid of 50
+Alice has placed a bid of 100
+Bob is notified Alice has placed bid of 100
+John is notified Alice has placed bid of 100
